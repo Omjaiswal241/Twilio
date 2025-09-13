@@ -19,24 +19,24 @@ const authToken=process.env.TWILIO_AUTH_TOKEN;
 const client=new twilio(accountSid,authToken)
 
 app.post('/send-sms',async (req,res)=>{
-    const{to,message}=req.body
-    try{
-    const result=await client.messages.create({
+    const { to } = req.body;
+    // Predefined message
+    const message = '🚨 ALERT: Rockfall risk detected in Tunnel. Move to nearest safe zone now.';
+    try {
+        const result = await client.messages.create({
             body: message,
-            from:process.env.TWILIO_PHONE_NUMBER,
-            to : to
-        })
-
+            from: process.env.TWILIO_PHONE_NUMBER,
+            to: to
+        });
         res.status(200).json({
-            sid:result.sid,
-            message:'SMS send successfully'
-        })
-    }
-    catch(error){
+            sid: result.sid,
+            message: 'SMS sent successfully'
+        });
+    } catch (error) {
         res.status(500).json({
-            message:'Failed to send SMS',
-            error:error.message
-        })
+            message: 'Failed to send SMS',
+            error: error.message
+        });
     }
 })
 
